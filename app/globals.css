@@ -1,0 +1,299 @@
+:root {
+  --oracle-red: #f80000;
+  --oracle-red-dark: #c20000;
+  --bg: #0a0a12;
+  --bg-panel: #14141f;
+  --bg-panel-2: #1d1d2b;
+  --ink: #e8e8f0;
+  --ink-dim: #9a9ab0;
+  --accent: #ff3b3b;
+  --green: #39ff14;
+  --pixel: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 20px;
+  line-height: 1.4;
+  /* Keep pixel art crisp when scaled. */
+  image-rendering: pixelated;
+}
+
+/* Subtle scanline + grid backdrop for the retro CRT feel. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+}
+
+h1,
+h2,
+h3,
+.pixel-font {
+  font-family: 'Press Start 2P', 'VT323', monospace;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #fff;
+  background: var(--oracle-red);
+}
+
+/* Chunky pixel border using layered box-shadows (no anti-aliasing). */
+.pixel-box {
+  background: var(--bg-panel);
+  border: var(--pixel) solid #000;
+  box-shadow:
+    0 0 0 var(--pixel) var(--oracle-red),
+    8px 8px 0 0 rgba(0, 0, 0, 0.6);
+  padding: 24px;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding: 56px 16px 40px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(248, 0, 0, 0.18), transparent 60%),
+    var(--bg);
+  border-bottom: var(--pixel) solid var(--oracle-red);
+}
+
+.hero h1 {
+  font-size: clamp(20px, 6vw, 44px);
+  margin: 24px 0 8px;
+  color: #fff;
+  text-shadow:
+    var(--pixel) var(--pixel) 0 var(--oracle-red),
+    calc(var(--pixel) * 2) calc(var(--pixel) * 2) 0 #000;
+}
+
+.hero .tag {
+  font-size: clamp(14px, 3vw, 22px);
+  color: var(--ink-dim);
+  max-width: 600px;
+  margin: 12px auto 0;
+}
+
+.blink {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  padding: 14px 18px;
+  color: #fff;
+  background: var(--oracle-red);
+  border: var(--pixel) solid #000;
+  box-shadow: 4px 4px 0 0 #000;
+  cursor: pointer;
+  transition: transform 0.05s ease;
+}
+
+.btn.secondary {
+  background: var(--bg-panel-2);
+  color: var(--ink);
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 #000;
+  color: #fff;
+  background: var(--accent);
+}
+
+/* ---------- Sections ---------- */
+section {
+  margin-top: 48px;
+}
+
+.section-title {
+  font-size: clamp(14px, 4vw, 22px);
+  color: var(--oracle-red);
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.section-title::before {
+  content: '> ';
+  color: var(--green);
+}
+
+p {
+  color: var(--ink);
+}
+
+/* ---------- Cards grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-panel);
+  border: var(--pixel) solid #000;
+  box-shadow: 6px 6px 0 0 rgba(248, 0, 0, 0.5);
+  padding: 20px;
+  transition: transform 0.08s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card .icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 13px;
+  color: #fff;
+  margin: 8px 0;
+}
+
+.card p {
+  color: var(--ink-dim);
+  font-size: 18px;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  text-align: center;
+}
+
+.stat {
+  padding: 18px 10px;
+  background: var(--bg-panel-2);
+  border: var(--pixel) solid #000;
+}
+
+.stat .num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(16px, 4vw, 26px);
+  color: var(--green);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat .lbl {
+  color: var(--ink-dim);
+  font-size: 16px;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline li {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 2px dashed #2a2a3a;
+}
+
+.timeline .year {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--oracle-red);
+  min-width: 84px;
+}
+
+.timeline .what {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+/* ---------- Showcase image ---------- */
+.showcase {
+  text-align: center;
+}
+
+.showcase img {
+  max-width: 100%;
+  width: 480px;
+  border: var(--pixel) solid #000;
+  box-shadow: 8px 8px 0 0 var(--oracle-red);
+}
+
+.caption {
+  color: var(--ink-dim);
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 64px;
+  padding: 28px 16px;
+  text-align: center;
+  border-top: var(--pixel) solid var(--oracle-red);
+  color: var(--ink-dim);
+  font-size: 16px;
+}
+
+.disclaimer {
+  max-width: 640px;
+  margin: 12px auto 0;
+  font-size: 14px;
+  color: #6a6a80;
+}
